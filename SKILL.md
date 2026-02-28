@@ -180,19 +180,51 @@ These patterns let a coding agent orchestrate web interactions without needing t
 
 ---
 
-## 6. Installation (for agents)
-```bash
-# Ensure uv is available
-curl -LsSf https://astral.sh/uv/install.sh | sh
+## 5. Prerequisites & Installation
 
-# Clone the repository (or use the package from PyPI if published)
-git clone <repo‑url> web-tools
+### Requirement: `uv`
+The **web-tools** package relies on `uv` for dependency management and execution. If `uv` is not installed, install it first:
+
+```bash
+# Install uv (one-time setup)
+curl -LsSf https://astral.sh/uv/install.sh | sh
+```
+
+### Installing the web-tools package
+
+#### Option A: Install from GitHub (recommended for latest version)
+```bash
+# Install directly from the main branch
+uv pip install "git+https://github.com/uv-genai/web-tools.git"
+
+# Or install a specific tag/version
+uv pip install "git+https://github.com/uv-genai/web-tools.git@v0.1.6"
+```
+
+#### Option B: Clone and install locally
+```bash
+git clone https://github.com/uv-genai/web-tools.git
 cd web-tools
 uv venv
 source .venv/bin/activate   # Windows: .venv\Scripts\activate
-uv sync   # installs selenium, webdriver‑manager, beautifulsoup4, lxml, requests
+uv sync                     # installs all dependencies
 ```
-After activation, the three commands (`search-tool`, `fetch-tool`, `download-tool`) are on the `$PATH` via the console‑script entry points.
+
+After installation, the following commands will be available on your `$PATH`:
+- `search-tool`
+- `fetch-tool`
+- `download-tool`
+
+Verify installation:
+```bash
+search-tool --help
+fetch-tool --help
+download-tool --help
+```
+
+---
+
+## 6. Workflow Patterns for Agents
 
 ---
 
