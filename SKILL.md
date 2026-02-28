@@ -1,3 +1,8 @@
+---
+name: web-tools
+description: Provides three CLI utilities (search-tool, fetch-tool, download-tool) for web search, page fetch, and file download.
+---
+
 # Web Tools Skill for Coding Agents
 
 ## Overview
