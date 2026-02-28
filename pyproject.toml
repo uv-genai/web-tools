@@ -4,7 +4,7 @@ build-backend = "hatchling.build"
 
 [project]
 name = "web-tools"
-version = "0.1.5"
+version = "0.1.6"
 description = "A Python package providing two CLI tools: `search-tool` for Google searches (via DuckDuckGo API) and `fetch-tool` for fetching webpages with optional JSON extraction."
 authors = [{name = "Your Name", email = "you@example.com"}]
 readme = "README.md"
