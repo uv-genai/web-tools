@@ -1,0 +1,7 @@
+#!/usr/bin/env python
+import sys
+if __name__ == "__main__":
+    # Adjust argv[0] for nicer usage messages
+    sys.argv[0] = "search-tool"
+    from search_tool.main import main
+    main()

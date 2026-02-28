@@ -1,0 +1,25 @@
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[project]
+name = "search_tool"
+version = "0.1.1"
+description = "Command‑line tool that performs a Google search using Selenium headless and returns the first N results as JSON."
+authors = [{name = "Your Name", email = "you@example.com"}]
+readme = "README.md"
+requires-python = ">=3.10"
+license = {text = "MIT"}
+classifiers = [
+    "Programming Language :: Python :: 3",
+    "License :: OSI Approved :: MIT License",
+    "Operating System :: OS Independent",
+]
+
+dependencies = [
+    "selenium",
+    "webdriver-manager"
+]
+
+[project.scripts]
+search-tool = "search_tool.main:main"
