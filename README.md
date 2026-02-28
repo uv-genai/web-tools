@@ -1,56 +1,72 @@
-# Search Tool
+# web-tools
 
-A tiny command‑line utility that performs a Google search in **headless Chrome** using Selenium and prints the first *N* results as JSON. The JSON format is easy for downstream coding agents to consume – each entry contains a `title`, `url` and a short `snippet`.
+A Python package providing two command‑line utilities:
 
-## Features
-- Fully headless – no UI is shown.
-- Uses `webdriver-manager` to download the appropriate ChromeDriver automatically.
-- Simple CLI: `search-tool "open source licenses" -n 5`
-- Output is a JSON array, each element:
-  ```json
-  {
-    "title": "...",
-    "url": "https://...",
-    "snippet": "..."
-  }
-  ```
+* **search-tool** – performs a web search (DuckDuckGo Instant Answer API) and returns the first N results as JSON.
+* **fetch-tool** – fetches a single web page (headless Chrome) and returns either the raw HTML or a structured JSON representation of the page (title, headings, tables, links).
+
+Both tools output JSON in a format that is easy for downstream coding agents to consume.
+
+## Installation
+
+```bash
+# Install uv if you haven't already
+curl -LsSf https://astral.sh/uv/install.sh | sh
+
+# Clone the repository (or copy the folder) and cd into it
+cd web-tools
+
+# Create a virtual environment and install dependencies
+uv venv
+source .venv/bin/activate   # Windows: .venv\Scripts\activate
+uv sync   # installs selenium, webdriver‑manager, beautifulsoup4, lxml
+```
+
+## Usage
+
+### search-tool
+
+```bash
+uv run search-tool "open source licenses" -n 5
+```
+
+* `-n/--num` – number of results to return (default 10).  
+* Output is a JSON array of objects with `title`, `url`, and `snippet`.
+
+### fetch-tool
+
+```bash
+# Plain HTML
+uv run fetch-tool "https://example.com" -m plain
+
+# Structured JSON
+uv run fetch-tool "https://example.com" -m json
+```
+
+* `-m/--mode` – `plain` (default) returns raw HTML; `json` returns a JSON object with `title`, `headings`, `tables`, and `links`.
 
 ## Project Structure
-```
-search_tool/
-├─ pyproject.toml          # uv / hatchling configuration
-├─ README.md
-└─ src/
-   └─ search_tool/
-      ├─ __init__.py
-      └─ main.py           # entry point
-```
 
-## Getting Started
-1. **Install uv** (if you don't have it already):
-   ```bash
-   curl -LsSf https://astral.sh/uv/install.sh | sh
-   ```
-2. **Create a virtual environment and install dependencies**:
-   ```bash
-   cd search_tool
-   uv venv
-   source .venv/bin/activate   # on Windows: .venv\Scripts\activate
-   uv sync   # installs selenium and webdriver-manager
-   ```
-3. **Run the tool**:
-   ```bash
-   uv run search-tool "python packaging" -n 3
-   ```
-   Or, after installing the script:
-   ```bash
-   uv run -m search_tool.main "python packaging" -n 3
-   ```
+```
+web-tools/
+├─ pyproject.toml
+├─ README.md
+├─ .gitignore
+├─ src/
+│   └─ web_tools/
+│       ├─ __init__.py
+│       ├─ main.py          # search-tool implementation
+│       └─ fetch.py         # fetch-tool implementation
+├─ search-tool               # wrapper script
+└─ fetch-tool                # wrapper script
+```
 
 ## Development
-- Linting & formatting: `uv run ruff check . && uv run ruff format .`
-- Type‑checking: `uv run mypy src`
-- Build (if you ever need a wheel): `uv build`
+
+* **Lint & format**: `uv run ruff check . && uv run ruff format .`
+* **Type check**: `uv run mypy src`
+* **Run tests** (if added): `uv run pytest`
 
 ## License
+
 MIT – see the `LICENSE` file for details.

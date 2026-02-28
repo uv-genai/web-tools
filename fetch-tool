@@ -2,5 +2,5 @@
 import sys
 if __name__ == "__main__":
     sys.argv[0] = "fetch-tool"
-    from search_tool.fetch import main
+    from web_tools.fetch import main
     main()

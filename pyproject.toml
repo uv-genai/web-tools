@@ -3,9 +3,9 @@ requires = ["hatchling"]
 build-backend = "hatchling.build"
 
 [project]
-name = "search_tool"
-version = "0.1.2"
-description = "Command‑line tool that performs a Google search using Selenium headless and returns the first N results as JSON."
+name = "web-tools"
+version = "0.1.4"
+description = "A Python package providing two CLI tools: `search-tool` for Google searches (via DuckDuckGo API) and `fetch-tool` for fetching webpages with optional JSON extraction."
 authors = [{name = "Your Name", email = "you@example.com"}]
 readme = "README.md"
 requires-python = ">=3.10"
@@ -24,5 +24,5 @@ dependencies = [
 ]
 
 [project.scripts]
-search-tool = "search_tool.main:main"
-fetch-tool = "search_tool.fetch:main"
+search-tool = "web_tools.main:main"
+fetch-tool = "web_tools.fetch:main"
