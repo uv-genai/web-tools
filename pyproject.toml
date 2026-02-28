@@ -16,7 +16,13 @@ classifiers = [
     "Operating System :: OS Independent",
 ]
 
-dependencies = []
+dependencies = [
+    "selenium",
+    "webdriver-manager",
+    "beautifulsoup4",
+    "lxml"
+]
 
 [project.scripts]
 search-tool = "search_tool.main:main"
+fetch-tool = "search_tool.fetch:main"
