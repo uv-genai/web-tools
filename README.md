@@ -1,8 +1,9 @@
 # web-tools
 
-A Python package providing three command‑line utilities:
+A Python package providing four command‑line utilities:
 
-* **search-tool** – performs a web search (DuckDuckGo Instant Answer API) and returns the first N results as JSON.
+* **search-tool** – performs a web search using the DuckDuckGo Instant Answer API. Returns instant answers from Wikipedia and curated sources as JSON.
+* **ddg-search** – scrapes DuckDuckGo HTML search results for full web search. Returns results with `title`, `url`, and `snippet` as JSON.
 * **fetch-tool** – fetches a single web page (headless Chrome) and returns either the raw HTML or a structured JSON representation of the page (title, headings, tables, links).
 * **download-tool** – downloads a single file (via `wget` if available, otherwise `requests`) and can output a JSON summary (`url`, `dest`, `size`, `sha256`, `status`).
 
@@ -25,14 +26,25 @@ uv sync   # installs selenium, webdriver‑manager, beautifulsoup4, lxml, reques
 
 ## Usage
 
-### search-tool
+### search-tool (Instant Answers)
 
 ```bash
-uv run search-tool "open source licenses" -n 5
+uv run search-tool "Python programming language" -n 5
+```
+
+* `-n/--num` – number of results to return (default 10).  
+* Output is a JSON array of instant answers from Wikipedia and curated sources.
+* **Note**: This uses the DuckDuckGo Instant Answer API, which only returns curated results. For full web search, use `ddg-search`.
+
+### ddg-search (Full Web Search)
+
+```bash
+uv run ddg-search "open source licenses" -n 5
 ```
 
 * `-n/--num` – number of results to return (default 10).  
 * Output is a JSON array of objects with `title`, `url`, and `snippet`.
+* Uses Selenium to scrape DuckDuckGo HTML search results for comprehensive web search.
 
 ### fetch-tool
 
@@ -70,7 +82,8 @@ web-tools/
 ├─ src/
 │   └─ web_tools/
 │       ├─ __init__.py
-│       ├─ main.py          # search-tool implementation
+│       ├─ main.py          # search-tool implementation (Instant Answer API)
+│       ├─ ddg_search.py    # ddg-search implementation (HTML scraping)
 │       ├─ fetch.py         # fetch-tool implementation
 │       └─ download.py      # download-tool implementation
 ├─ tests/
@@ -83,6 +96,7 @@ web-tools/
 │   └─ TEST_HARNESS.md      # detailed test documentation
 ├─ run_tests.py             # convenience test runner
 ├─ search-tool               # wrapper script
+├─ ddg-search                # wrapper script
 ├─ fetch-tool                # wrapper script
 └─ download-tool             # wrapper script
 ```
