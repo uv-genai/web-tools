@@ -4,7 +4,7 @@ build-backend = "hatchling.build"
 
 [project]
 name = "web-tools"
-version = "0.1.6"
+version = "0.1.7"
 description = "A Python package providing two CLI tools: `search-tool` for Google searches (via DuckDuckGo API) and `fetch-tool` for fetching webpages with optional JSON extraction."
 authors = [{name = "Your Name", email = "you@example.com"}]
 readme = "README.md"
@@ -22,6 +22,12 @@ dependencies = [
     "beautifulsoup4",
     "lxml",
     "requests"
+]
+
+[project.optional-dependencies]
+dev = [
+    "pytest>=7.0.0",
+    "pytest-timeout>=2.0.0",
 ]
 
 [project.scripts]

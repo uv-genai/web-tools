@@ -65,6 +65,7 @@ uv run download-tool "https://example.com/file.zip" -m json
 web-tools/
 ├─ pyproject.toml
 ├─ README.md
+├─ AGENTS.md
 ├─ .gitignore
 ├─ src/
 │   └─ web_tools/
@@ -72,6 +73,15 @@ web-tools/
 │       ├─ main.py          # search-tool implementation
 │       ├─ fetch.py         # fetch-tool implementation
 │       └─ download.py      # download-tool implementation
+├─ tests/
+│   ├─ __init__.py
+│   ├─ conftest.py          # pytest configuration
+│   ├─ test_search_tool.py  # search-tool tests (13 tests)
+│   ├─ test_fetch_tool.py   # fetch-tool tests (18 tests)
+│   ├─ test_download_tool.py # download-tool tests (20 tests)
+│   ├─ README.md            # test harness documentation
+│   └─ TEST_HARNESS.md      # detailed test documentation
+├─ run_tests.py             # convenience test runner
 ├─ search-tool               # wrapper script
 ├─ fetch-tool                # wrapper script
 └─ download-tool             # wrapper script
@@ -81,7 +91,52 @@ web-tools/
 
 * **Lint & format**: `uv run ruff check . && uv run ruff format .`
 * **Type check**: `uv run mypy src`
-* **Run tests** (if added): `uv run pytest`
+
+## Testing
+
+The package includes a comprehensive test harness with 51 tests that use real internet access (no mocking).
+
+### Install test dependencies
+
+```bash
+uv sync --extra dev
+```
+
+### Run all tests
+
+```bash
+# Using pytest directly
+uv run pytest tests/ -v
+
+# Using the convenience script
+python run_tests.py
+```
+
+### Run specific test modules
+
+```bash
+python run_tests.py search   # search-tool tests only
+python run_tests.py fetch    # fetch-tool tests only
+python run_tests.py download # download-tool tests only
+```
+
+### Run with verbose output
+
+```bash
+python run_tests.py --verbose
+```
+
+### Include slow tests
+
+```bash
+python run_tests.py --slow
+```
+
+### Test requirements
+
+- **Internet access** – All tests make real network requests
+- **Chrome/Chromium** – Required for fetch-tool tests (Selenium)
+- **wget** (optional) – download-tool prefers wget but falls back to requests
 
 ## License
 
